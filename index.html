@@ -2,14 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Email Submission Form</title>
+  <title>Boycott Checker (Search-based)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    input {
+      width: 300px;
+      max-width: 80%;
+    }
+  </style>
 </head>
 <body>
-  <h2>Subscribe via Email</h2>
-  <form action="your-script.php" method="POST">
-    <label for="email">Your Email:</label><br>
-    <input type="email" id="email" name="email" required><br><br>
-    <input type="submit" name="submit" value="Submit">
-  </form>
+  <h1>Boycott Checker</h1>
+  <p>Type a brand / product / company name:</p>
+
+  <input id="itemInput" type="text" placeholder="Example: Starbucks, McDonald’s, ...">
+  <button onclick="searchBoycott()">Check</button>
+
+  <p style="margin-top:20px; font-size:14px; color:#555;">
+    This tool will open a Google search about boycotts for the name you enter.
+  </p>
+
+  <script>
+    function searchBoycott() {
+      const input = document.getElementById('itemInput').value.trim();
+      if (!input) {
+        alert('Please enter a name first.');
+        return;
+      }
+
+      // Customize the query terms as you like
+      const query = encodeURIComponent(input + ' boycott halal haram support israel');
+      const url = 'https://www.google.com/search?q=' + query;
+
+      // Open results in a new tab
+      window.open(url, '_blank');
+    }
+  </script>
 </body>
 </html>
